@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ro">
 <head>
@@ -6,22 +7,20 @@
   <title>HINGI AIR RO OFFICIAL</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
       padding: 24px;
-      color: #fff;
+      color: white;
       font-family: Arial, sans-serif;
       background: linear-gradient(135deg, #081426, #183153 55%, #1d3557);
     }
 
     .container {
       width: min(1100px, 100%);
-      margin: 0 auto;
+      margin: auto;
       overflow: hidden;
       background: #14263f;
       border: 1px solid #344761;
@@ -56,32 +55,11 @@
       text-decoration: none;
     }
 
-    .nav a:hover {
-      color: #facc15;
-    }
-
-    .admin-access {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 900;
-      padding: 11px 16px;
-      color: #1f2937;
-      font-weight: bold;
-      background: #f4d35e;
-      border: 0;
-      border-radius: 10px;
-      cursor: pointer;
-      box-shadow: 0 5px 16px #0005;
-    }
-
-    .admin-access:hover {
-      background: #fbbf24;
-    }
+    .nav a:hover { color: #facc15; }
 
     .hero {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.2fr .8fr;
       gap: 24px;
       align-items: center;
       padding: 42px 28px 20px;
@@ -96,7 +74,6 @@
 
     .hero-copy p {
       max-width: 620px;
-      margin: 0 0 24px;
       color: #dfeaf8;
       font-size: 1.08rem;
       line-height: 1.7;
@@ -119,11 +96,10 @@
 
     .stat-box span {
       color: #dbeafe;
-      font-size: 0.85rem;
+      font-size: .85rem;
     }
 
     .plane-visual {
-      position: relative;
       display: flex;
       height: 300px;
       align-items: center;
@@ -134,9 +110,8 @@
 
     .paper-plane {
       font-size: 150px;
-      transform: rotate(-15deg);
-      filter: drop-shadow(0 12px 14px #0006);
       animation: fly 3s ease-in-out infinite;
+      filter: drop-shadow(0 12px 14px #0006);
     }
 
     @keyframes fly {
@@ -172,8 +147,21 @@
     .feature-card p {
       margin: 0;
       color: #dbeafe;
-      font-size: 0.95rem;
+      font-size: .95rem;
       line-height: 1.6;
+    }
+
+    .product {
+      margin: 0 28px 30px;
+      overflow: hidden;
+    }
+
+    .product img {
+      display: block;
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 12px;
     }
 
     .rating-box {
@@ -187,7 +175,12 @@
     .rating-box h2 {
       margin: 0;
       text-align: center;
-      font-size: 1.3rem;
+    }
+
+    .rating-summary {
+      margin: 12px 0;
+      color: #dbeafe;
+      text-align: center;
     }
 
     .stars {
@@ -202,21 +195,19 @@
       color: #cbd5e1;
       background: none;
       border: 0;
-      font-size: 34px;
+      font-size: 38px;
       cursor: pointer;
     }
 
     .star.active,
-    .star:hover {
-      color: #fbbf24;
-    }
+    .star:hover { color: #fbbf24; }
 
     textarea {
       width: 100%;
       min-height: 90px;
-      margin-bottom: 12px;
+      margin: 12px 0;
       padding: 12px;
-      color: #fff;
+      color: white;
       background: #14263f;
       border: 1px solid #536b86;
       border-radius: 12px;
@@ -224,14 +215,12 @@
       resize: vertical;
     }
 
-    textarea::placeholder {
-      color: #bfd1ee;
-    }
+    textarea::placeholder { color: #bfd1ee; }
 
-    .send-btn,
-    .verify-btn {
+    .send-btn {
+      width: 100%;
       padding: 12px 18px;
-      color: #fff;
+      color: white;
       font-size: 16px;
       font-weight: bold;
       background: #21867a;
@@ -240,13 +229,11 @@
       cursor: pointer;
     }
 
-    .send-btn {
-      width: 100%;
-    }
+    .send-btn:hover { background: #2a9d8f; }
 
-    .send-btn:hover,
-    .verify-btn:hover {
-      background: #2a9d8f;
+    .send-btn:disabled {
+      opacity: .6;
+      cursor: wait;
     }
 
     .status-message {
@@ -256,124 +243,65 @@
       font-weight: bold;
     }
 
-    .success {
-      color: #86efac;
+    .success { color: #86efac; }
+    .error { color: #fca5a5; }
+
+    .reviews {
+      margin-top: 24px;
     }
 
-    .error {
-      color: #fca5a5;
+    .review {
+      margin-top: 12px;
+      padding: 14px;
+      background: #14263f;
+      border: 1px solid #3b5572;
+      border-radius: 12px;
     }
 
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
+    .review-stars {
+      color: #fbbf24;
+      font-size: 20px;
+    }
+
+    .review p {
+      margin-bottom: 0;
+      overflow-wrap: anywhere;
+      color: #dbeafe;
+    }
+
+    footer {
       padding: 20px;
-      background: #0009;
-      backdrop-filter: blur(3px);
-    }
-
-    .modal.active {
-      display: flex;
-      animation: fade-in 0.25s ease both;
-    }
-
-    .modal-content {
-      position: relative;
-      width: min(380px, 100%);
-      padding: 28px 22px 22px;
-      color: #111827;
+      color: #bfd1ee;
       text-align: center;
-      background: #fff;
-      border-radius: 18px;
-      box-shadow: 0 20px 50px #0006;
-      animation: pop-in 0.45s cubic-bezier(.2, .8, .2, 1.3) both;
-    }
-
-    @keyframes fade-in {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes pop-in {
-      0% { opacity: 0; transform: scale(0.65); }
-      70% { opacity: 1; transform: scale(1.06); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 8px;
-      right: 12px;
-      color: #334155;
-      background: none;
-      border: 0;
-      font-size: 28px;
-      cursor: pointer;
-    }
-
-    .modal-content h2 {
-      margin: 12px 0;
-      color: #1d3557;
-    }
-
-    .hint {
-      margin-bottom: 14px;
-      color: #475569;
-      font-size: 14px;
-    }
-
-    .modal-content input {
-      width: 100%;
-      margin-bottom: 14px;
-      padding: 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 18px;
-      text-align: center;
-      letter-spacing: 3px;
-    }
-
-    .modal-content input:focus {
-      border-color: #2a9d8f;
-      outline: 2px solid #2a9d8f33;
+      border-top: 1px solid #344761;
     }
 
     @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-
-      .features {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .hero { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 540px) {
-      body {
-        padding: 12px;
-      }
+      body { padding: 12px; }
 
       .topbar {
         align-items: flex-start;
         flex-direction: column;
-        padding-top: 58px;
       }
 
-      .hero,
-      .features {
+      .hero, .features {
         padding-right: 18px;
         padding-left: 18px;
       }
 
-      .features {
-        grid-template-columns: 1fr;
-      }
+      .features { grid-template-columns: 1fr; }
 
       .rating-box {
+        margin-right: 18px;
+        margin-left: 18px;
+      }
+
+      .product {
         margin-right: 18px;
         margin-left: 18px;
       }
@@ -381,232 +309,246 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 
 <body>
+<main class="container">
 
-  <main class="container">
-    <header class="topbar">
-      <div class="brand">HINGI AIR RO</div>
-      <nav class="nav" aria-label="Navigare">
-        <a href="#acasa">Acasă</a>
-        <a href="#despre">Despre</a>
-        <a href="#rating">Rating</a>
-      </nav>
-    </header>
+  <header class="topbar">
+    <div class="brand">HINGI AIR RO</div>
+    <nav class="nav" aria-label="Navigare">
+      <a href="#acasa">Acasă</a>
+      <a href="#despre">Despre</a>
+      <a href="#rating">Rating</a>
+    </nav>
+  </header>
 
-    <section class="hero" id="acasa">
-      <div class="hero-copy">
-        <h1>Avioane de hârtie care zboară până la 10 metri</h1>
-        <p>
-          Descoperă bucuria zborului cu avioane de hârtie ușoare și stabile.
-          Îndoaie, lansează și vezi cât de departe poate ajunge avionul tău.
-          Distanța depinde de model, tehnica de pliere și modul de lansare.
-        </p>
-        <div class="stat-box">
-          <strong>10 m</strong>
-          <span>distanță posibilă de zbor</span>
-        </div>
+  <section class="hero" id="acasa">
+    <div class="hero-copy">
+      <h1>Avioane de hârtie care zboară până la 10 metri</h1>
+      <p>
+        Descoperă bucuria zborului cu avioane de hârtie ușoare și stabile.
+        Îndoaie, lansează și vezi cât de departe poate ajunge avionul tău.
+        Distanța depinde de model și tehnica de pliere.
+      </p>
+
+      <div class="stat-box">
+        <strong>10 m</strong>
+        <span>distanță posibilă de zbor</span>
       </div>
+    </div>
 
-      <div class="plane-visual" aria-label="Ilustrație cu avion de hârtie">
-        <span class="paper-plane" aria-hidden="true">✈️</span>
-      </div>
-    </section>
+    <div class="plane-visual">
+      <span class="paper-plane">✈️</span>
+    </div>
+  </section>
 
-    <section class="features" id="despre" aria-label="Caracteristici">
-      <article class="feature-card">
-        <div class="feature-icon" aria-hidden="true">✈️</div>
-        <h2>Zbor stabil</h2>
-        <p>Forma aerodinamică ajută avionul să-și păstreze direcția în zbor.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon" aria-hidden="true">📄</div>
-        <h2>Ușor de pliat</h2>
-        <p>Pornește de la o foaie obișnuită și urmează pliurile cu grijă.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon" aria-hidden="true">🏁</div>
-        <h2>Zbor până la 10 m</h2>
-        <p>În condiții potrivite, un model bine pliat poate parcurge această distanță.</p>
-      </article>
-
-
-  
-
-      <article class="feature-card">
-        <div class="feature-icon" aria-hidden="true">🎯</div>
-        <h2>Testează și ajustează</h2>
-        <p>Încearcă lansări diferite și ajustează aripile pentru un zbor mai drept.</p>
-      </article>
-    </section>
+  <section class="features" id="despre">
+    <article class="feature-card">
+      <div class="feature-icon">✈️</div>
+      <h2>Zbor stabil</h2>
+      <p>Forma aerodinamică ajută avionul să-și păstreze direcția.</p>
+    </article>
 
     <article class="feature-card">
-        <div class="feature-icon" aria-hidden="true"></div>
-        <img src="https://photos.fife.usercontent.google.com/pw/AP1GczNb8shMtvGmzYNRKF8DJv2IXC9UgJffQ1CWRqOPpoj-bMPv_9v37AP1=w710-h947-s-no?authuser=0" alt="Hingi Rapid X1">   
-        <h2>Noul avion Hingi Rapid X1</h2>
-        <p>Poate veni în temale: Galaxy și Normal</p>
-      </article>
+      <div class="feature-icon">📄</div>
+      <h2>Ușor de pliat</h2>
+      <p>Pornește de la o foaie obișnuită și urmează pliurile cu grijă.</p>
+    </article>
 
-    <section class="rating-box" id="rating">
-      <h2>Lasă-ne un rating</h2>
+    <article class="feature-card">
+      <div class="feature-icon">🏁</div>
+      <h2>Zbor până la 10 m</h2>
+      <p>În condiții potrivite, un model bine pliat poate parcurge această distanță.</p>
+    </article>
 
-      <div class="stars" role="group" aria-label="Alege un rating de la 1 la 5">
-        <button class="star" type="button" data-value="1" aria-label="1 stea">★</button>
-        <button class="star" type="button" data-value="2" aria-label="2 stele">★</button>
-        <button class="star" type="button" data-value="3" aria-label="3 stele">★</button>
-        <button class="star" type="button" data-value="4" aria-label="4 stele">★</button>
-        <button class="star" type="button" data-value="5" aria-label="5 stele">★</button>
-      </div>
+    <article class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h2>Testează și ajustează</h2>
+      <p>Încearcă lansări diferite și ajustează aripile pentru un zbor mai drept.</p>
+    </article>
+  </section>
 
-      <label for="reviewText">Opinia ta (opțională)</label>
-      <textarea id="reviewText" maxlength="500" placeholder="Scrie o opinie despre site..."></textarea>
+  <article class="feature-card product">
+    <img
+      src="https://photos.fife.usercontent.google.com/pw/AP1GczNb8shMtvGmzYNRKF8DJv2IXC9UgJffQ1CWRqOPpoj-bMPv_9v37AP1=w710-h947-s-no?authuser=0"
+      alt="Hingi Rapid X1"
+      loading="lazy"
+    >
+    <h2>Noul avion Hingi Rapid X1</h2>
+    <p>Poate veni în temele: Galaxy și Normal.</p>
+  </article>
 
-      <button class="send-btn" id="sendRatingBtn" type="button">Trimite rating</button>
-      <p class="status-message" id="ratingMessage" aria-live="polite"></p>
-    </section>
-  </main>
+  <section class="rating-box" id="rating">
+    <h2>Lasă-ne un rating ⭐</h2>
 
-  <div class="modal" id="codeModal" aria-hidden="true">
-    <section class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="close-btn" id="closeModalBtn" type="button" aria-label="Închide">×</button>
-      <h2 id="modalTitle">Acces admin</h2>
-      <p class="hint">Introdu codul de acces.</p>
+    <div class="rating-summary" id="ratingSummary">
+      Încă nu există ratinguri.
+    </div>
 
-      <form id="loginForm">
-        <input
-          type="password"
-          id="accessCode"
-          inputmode="numeric"
-          maxlength="6"
-          autocomplete="off"
-          placeholder="Introdu codul"
-          aria-label="Cod de acces"
-          required
-        >
-        <button class="verify-btn" type="submit">Verifică</button>
-      </form>
+    <div class="stars" role="group" aria-label="Alege un rating de la 1 la 5">
+      <button class="star" type="button" data-value="1" aria-label="1 stea">★</button>
+      <button class="star" type="button" data-value="2" aria-label="2 stele">★</button>
+      <button class="star" type="button" data-value="3" aria-label="3 stele">★</button>
+      <button class="star" type="button" data-value="4" aria-label="4 stele">★</button>
+      <button class="star" type="button" data-value="5" aria-label="5 stele">★</button>
+    </div>
 
-      <p class="status-message" id="loginMessage" aria-live="polite"></p>
-    </section>
-  </div>
+    <label for="reviewText">Opinia ta (opțională)</label>
+    <textarea
+      id="reviewText"
+      maxlength="500"
+      placeholder="Scrie o opinie despre site..."
+    ></textarea>
 
-  <script>
-    const showCodeBtn = document.getElementById("showCodeBtn");
-    const codeModal = document.getElementById("codeModal");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const accessCodeInput = document.getElementById("accessCode");
-    const loginForm = document.getElementById("loginForm");
-    const loginMessage = document.getElementById("loginMessage");
+    <button class="send-btn" id="sendRatingBtn" type="button">
+      Trimite rating
+    </button>
 
-    function openModal() {
-      codeModal.classList.add("active");
-      codeModal.setAttribute("aria-hidden", "false");
-      accessCodeInput.value = "";
-      loginMessage.textContent = "";
-      accessCodeInput.focus();
+    <p class="status-message" id="ratingMessage" aria-live="polite"></p>
+
+    <div class="reviews">
+      <h2>Opinii trimise</h2>
+      <div id="reviewsList"></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 HINGI AIR RO OFFICIAL
+  </footer>
+
+</main>
+
+<script>
+(() => {
+  const STORAGE_KEY = "hingi_air_ratings_v1";
+
+  const stars = document.querySelectorAll(".star");
+  const reviewText = document.getElementById("reviewText");
+  const ratingMessage = document.getElementById("ratingMessage");
+  const ratingSummary = document.getElementById("ratingSummary");
+  const reviewsList = document.getElementById("reviewsList");
+  const sendButton = document.getElementById("sendRatingBtn");
+
+  let selectedRating = 0;
+
+  function getRatings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+      console.error("Nu s-au putut citi ratingurile:", error);
+      return [];
+    }
+  }
+
+  function saveRatings(ratings) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(ratings));
+  }
+
+  function updateStars() {
+    stars.forEach(star => {
+      const value = Number(star.dataset.value);
+      star.classList.toggle("active", value <= selectedRating);
+      star.setAttribute(
+        "aria-pressed",
+        value === selectedRating ? "true" : "false"
+      );
+    });
+  }
+
+  function renderRatings() {
+    const ratings = getRatings();
+
+    if (ratings.length === 0) {
+      ratingSummary.textContent = "Încă nu există ratinguri.";
+      reviewsList.textContent = "Fii primul care lasă o opinie!";
+      return;
     }
 
-    function closeModal() {
-      codeModal.classList.remove("active");
-      codeModal.setAttribute("aria-hidden", "true");
-      accessCodeInput.value = "";
-    }
+    const total = ratings.reduce((sum, item) => sum + item.rating, 0);
+    const average = total / ratings.length;
 
-    showCodeBtn.addEventListener("click", openModal);
-    closeModalBtn.addEventListener("click", closeModal);
+    ratingSummary.textContent =
+      `⭐ ${average.toFixed(1)} / 5 · ${ratings.length} rating(uri)`;
 
-    codeModal.addEventListener("click", (event) => {
-      if (event.target === codeModal) closeModal();
-    });
+    reviewsList.replaceChildren();
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && codeModal.classList.contains("active")) {
-        closeModal();
-      }
-    });
+    [...ratings].reverse().forEach(item => {
+      const review = document.createElement("article");
+      review.className = "review";
 
-    loginForm.addEventListener("submit", (event) => {
-      event.preventDefault();
+      const starsLine = document.createElement("div");
+      starsLine.className = "review-stars";
+      starsLine.textContent = "★".repeat(item.rating) +
+        "☆".repeat(5 - item.rating);
 
-      // Base64 doar codifică textul; nu protejează codul într-un site public.
-      const validCode = atob("NjA5ODY5");
+      const date = document.createElement("small");
+      date.textContent = new Date(item.date).toLocaleDateString("ro-RO");
 
-      if (accessCodeInput.value.trim() === validCode) {
-        loginMessage.textContent = "NUL";
-        loginMessage.className = "status-message success";
-        window.setTimeout(() => {
-          window.location.href = "";
-        }, 500);
-      } else {
-        loginMessage.textContent = "NUL";
-        loginMessage.className = "status-message error";
-      }
-    });
+      review.append(starsLine, date);
 
-    const stars = document.querySelectorAll(".star");
-    const reviewText = document.getElementById("reviewText");
-    const ratingMessage = document.getElementById("ratingMessage");
-    let selectedRating = 0;
-
-    stars.forEach((star) => {
-      star.addEventListener("click", () => {
-        selectedRating = Number(star.dataset.value);
-        stars.forEach((item) => {
-          item.classList.toggle("active", Number(item.dataset.value) <= selectedRating);
-        });
-      });
-    });
-
-    document.getElementById("sendRatingBtn").addEventListener("click", async () => {
-      if (selectedRating === 0) {
-        ratingMessage.textContent = "Alege mai întâi un număr de stele.";
-        ratingMessage.className = "status-message error";
-        return;
+      if (item.review) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = item.review;
+        review.appendChild(paragraph);
       }
 
-      const sendButton = document.getElementById("sendRatingBtn");
-      sendButton.disabled = true;
-      ratingMessage.textContent = "Se trimite ratingul...";
+      reviewsList.appendChild(review);
+    });
+  }
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      selectedRating = Number(star.dataset.value);
+      updateStars();
+
+      ratingMessage.textContent = "";
       ratingMessage.className = "status-message";
-
-      try {
-        const response = await fetch("/api/ratings", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            rating: selectedRating,
-            review: reviewText.value.trim()
-          })
-        });
-
-        const result = await response.json();
-        if (!response.ok) {
-          throw new Error(result.error || "Nu s-a putut trimite ratingul.");
-        }
-
-        selectedRating = 0;
-        reviewText.value = "";
-        stars.forEach((star) => star.classList.remove("active"));
-        ratingMessage.textContent = "Ratingul a fost trimis. Mulțumim!";
-        ratingMessage.className = "status-message success";
-      } catch (error) {
-        ratingMessage.textContent = error instanceof Error
-          ? `${error.message} Verifică dacă serverul rulează.`
-          : "Nu s-a putut trimite ratingul. Verifică dacă serverul rulează.";
-        ratingMessage.className = "status-message error";
-      } finally {
-        sendButton.disabled = false;
-      }
     });
-  </script>
+  });
+
+  sendButton.addEventListener("click", () => {
+    if (selectedRating < 1 || selectedRating > 5) {
+      ratingMessage.textContent = "Alege mai întâi un număr de stele!";
+      ratingMessage.className = "status-message error";
+      return;
+    }
+
+    const ratings = getRatings();
+
+    ratings.push({
+      rating: selectedRating,
+      review: reviewText.value.trim(),
+      date: new Date().toISOString()
+    });
+
+    try {
+      saveRatings(ratings);
+
+      selectedRating = 0;
+      reviewText.value = "";
+      updateStars();
+      renderRatings();
+
+      ratingMessage.textContent = "Rating salvat! Mulțumim! ⭐";
+      ratingMessage.className = "status-message success";
+    } catch (error) {
+      console.error(error);
+      ratingMessage.textContent =
+        "Nu s-a putut salva ratingul în acest browser.";
+      ratingMessage.className = "status-message error";
+    }
+  });
+
+  renderRatings();
+})();
+</script>
+
 </body>
 </html>
